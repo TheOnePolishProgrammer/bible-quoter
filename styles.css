@@ -1,0 +1,9 @@
+/* Bible Reference */
+.bible-ref-modal-input {
+  width: 100%;
+}
+.bible-ref-modal-hint {
+  margin-top: 0.5em;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}

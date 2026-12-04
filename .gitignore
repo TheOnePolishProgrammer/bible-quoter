@@ -1,0 +1,8 @@
+data.json
+node_modules/
+.DS_Store
+# Bible texts are built by tools/build_data.py and attached to each release
+dra.json
+vulg.json
+lxx.json
+lxxe.json

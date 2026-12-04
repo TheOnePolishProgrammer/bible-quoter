@@ -1,0 +1,10 @@
+{
+  "id": "bible-reference",
+  "name": "Bible Reference",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Type a Bible reference as inline code and press Enter to quote it. The Douay-Rheims, Clementine Vulgate and Septuagint (Greek and English) are built in and instant, with the full Catholic canon; NABRE, NRSV-CE and ESV-CE quotes link to the official text and are remembered once you paste them.",
+  "author": "TheOnePolishProgrammer",
+  "authorUrl": "https://github.com/TheOnePolishProgrammer",
+  "isDesktopOnly": false
+}
