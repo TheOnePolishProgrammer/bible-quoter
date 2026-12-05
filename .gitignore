@@ -1,7 +1,13 @@
 data.json
 node_modules/
 .DS_Store
-# Bible texts are built by tools/build_data.py and attached to each release
+__pycache__/
+# Bibles downloaded by the plugin, and the files tools/build_data.py builds (published on the bibles-1 release)
+bibles/
+tools/cache/
+release/
+*.json.gz
+# Bible files of version 0.1
 dra.json
 vulg.json
 lxx.json

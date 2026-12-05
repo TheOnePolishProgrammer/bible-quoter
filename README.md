@@ -1,12 +1,12 @@
 # Bible Reference
 
-Type a Bible reference in a note, press **Enter**, and the verse is quoted for you. It uses the full Catholic canon, including Tobit, Judith, 1–2 Maccabees, Wisdom, Sirach, Baruch and the Greek parts of Esther and Daniel.
+Type a Bible reference in a note, press **Enter**, and the verse is quoted for you.
 
-Four public-domain Bibles are built in, so quotes appear instantly and work offline:
-
-- the **Douay-Rheims** (English)
-- the **Clementine Vulgate** (Latin)
-- the **Septuagint** in Greek, and in Brenton's English translation
+- **25 public-domain and openly licensed Bibles**: Catholic, Protestant, Jewish and Orthodox translations, and the Hebrew, Greek and Latin texts. Each is downloaded once, the first time you use it, and then works offline.
+- **Every canon**: the Catholic deuterocanon, the Protestant Apocrypha (1–2 Esdras, the Prayer of Manasseh), 3–4 Maccabees and Psalm 151.
+- **Numbering handled for you**: type references the way your Bible numbers them, and each Bible finds the right verse (psalm numbers, Malachi 3/4, Septuagint Jeremiah, Daniel's Greek parts…).
+- **For study**: quotes side by side (`John 1:1 (SBLGNT, KJV)`), Greek editions compared with their differences marked (`John 1:18 (compare)`), and word-by-word Greek and Hebrew with Strong's numbers and parsing (`John 1:1 (interlinear)`).
+- Copyrighted translations (NABRE, NRSV-CE, ESV, NIV…) can't be fetched by any app; for those, the plugin makes an empty quote linked to the text, and remembers what you paste.
 
 ## How to quote a verse
 
@@ -18,13 +18,13 @@ Write the reference as inline code (between backticks), then press **Enter** rig
 
 becomes
 
-> [!quote] John 3:16 (DRA)
-> For God so loved the world, as to give his only begotten Son: that whosoever believeth in him may not perish, but may have life everlasting.
+> [!quote] John 3:16 (WEB)
+> For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.
 
-To pick a translation, put it in brackets: `` `John 3:16 (NABRE)` ``. Without brackets, your default translation is used (set it in Settings → Bible Reference).
+To pick a Bible, put its code in brackets: `` `John 3:16 (KJV)` ``. Without brackets, your default Bible is used. The first time you start the plugin it asks which one that is; you can change it in Settings → Bible Reference.
 
-- **On a line of its own**, the reference becomes a callout (or a blockquote, if you choose that in settings).
-- **In the middle of a sentence**, it becomes an inline quotation, for example: As Jesus said, “Blessed are the poor in spirit: for theirs is the kingdom of heaven.” (Matthew 5:3, DRA)
+- **On a line of its own**, the reference becomes a callout. In settings you can choose a blockquote, just the text, or a quotation with a footnote instead. This works inside lists and quotes too: `` 1. `John 3:16` `` keeps the list item.
+- **In the middle of a sentence**, it becomes an inline quotation, for example: As Jesus said, “Blessed are the poor in spirit: for theirs is the kingdom of heaven.” (Matthew 5:3, KJV)
 
 If the inline code isn't a Bible reference (`` `npm install` ``, say), Enter works as usual.
 
@@ -37,112 +37,206 @@ You can also run **Insert Bible quote** from the command palette (or give it a h
 | `John 3:16` | one verse |
 | `John 3:16-18` | a range of verses |
 | `John 3:16, 18, 20-22` | several verses |
+| `John 3:16f`, `John 3:16ff` | the next verse, the rest of the chapter |
 | `John 3` | a whole chapter |
 | `John 3-4` | several chapters |
 | `John 3:36-4:2` | a range across chapters |
 | `Rom 5:8; 1 John 4:8` | several references, separated by `;` |
 | `Jude 3` | books with one chapter can skip the chapter |
 
-Abbreviations work: `Jn`, `Mt`, `1 Cor`, `I Cor`, `1st Cor`, `Sir`, `Wis`, `Tob`, `Jdt`, `1 Macc`, `Bar`, `Rev`… Unambiguous beginnings of names work too (`Matth`, `Philipp`). The older Douay-Rheims names are understood as well: Ecclesiasticus, Canticle of Canticles, Apocalypse, Paralipomenon, Josue, Osee, Abdias, Sophonias, Aggeus, Tobias, 3–4 Kings (= 1–2 Kings), 1–2 Esdras (= Ezra, Nehemiah).
+**Book names**
+- Abbreviations work: `Jn`, `Mt`, `1 Cor`, `I Cor`, `1st Cor`, `Sir`, `Wis`, `Tob`, `Jdt`, `1 Macc`, `Bar`, `Rev`…
+- Unambiguous beginnings of names work too (`Matth`, `Philipp`), and accents are ignored (`Génesis`).
+- Older names are understood as well: Ecclesiasticus, Canticle of Canticles, Apocalypse, Paralipomenon, Josue, Osee, Abdias, Sophonias, Aggeus, Tobias, 3–4 Kings (= 1–2 Kings).
 
-The Greek parts of Daniel can be cited by their own names: `Susanna 45` (Daniel 13), `Bel 3` (Daniel 14), `Prayer of Azariah 1-3` or `Song of the Three 1-3` (Daniel 3:24–90). The Greek parts of Esther use the Douay-Rheims chapter numbers, Esther 10:4–16:24. (The NABRE's lettered chapters such as Esther A–F aren't supported.)
+**1 and 2 Esdras**
+- In the Douay-Rheims and the Vulgate they mean Ezra and Nehemiah. In the KJV Apocrypha and the Septuagint they are other books.
+- The plugin goes by the Bible you quote. You can fix the meaning in settings.
+- `3 Esdras` and `4 Esdras` always mean the books called 1 and 2 Esdras in English Bibles.
 
-A dot works instead of a colon (`John 3.16`), and letters after a verse are ignored (`John 3:16a`).
+**Greek additions and the Letter of Jeremiah**
+- The Greek parts of Daniel can be cited by their own names: `Susanna 45`, `Bel 3`, `Prayer of Azariah 1-3` (or `Song of the Three`).
+- The Letter of Jeremiah is Baruch 6: `Letter of Jeremiah 3` or `EpJer 3`.
+- The Greek parts of Esther use the chapter numbers of the Douay-Rheims and the KJV Apocrypha, Esther 10:4–16:24.
 
-## Translations
+**Other forms**
+- A dot works instead of a colon (`John 3.16`).
+- Letters after a verse are ignored (`John 3:16a`).
+- At most 500 verses are quoted at once.
 
-| Code | Translation | How it works |
+## Bibles
+
+The plugin quotes the Bibles below itself. Each file is downloaded from this plugin's GitHub page the first time you use it, or from **Settings → Bible Reference → Bibles**, where you can also remove them. A whole Bible is about 1–1.5 MB; a New Testament is about 0.4 MB.
+
+| Code | Bible | Contents |
 | --- | --- | --- |
-| `DRA` | Douay-Rheims (Challoner revision) | **Built in, instant.** Public domain. |
-| `VULG` | Clementine Vulgate (Latin) | **Built in, instant.** Public domain. |
-| `LXX` | Septuagint (Greek), as printed in Brenton's edition | **Built in, instant.** Old Testament only. Public domain. |
-| `LXXE` | Septuagint in English, Brenton's 1851 translation | **Built in, instant.** Old Testament only. Public domain. |
-| `NABRE` | New American Bible, Revised Edition | You paste the text once; see below. The reference links to the chapter on the USCCB website. |
-| `NRSV-CE` | New Revised Standard Version, Catholic Edition | You paste the text once. The reference links to the chapter on Bible Gateway. |
-| `ESV-CE` | English Standard Version, Catholic Edition | You paste the text once. (No public website carries it, so there is no link.) |
+| **Catholic** | | |
+| `DRA` | Douay-Rheims (Challoner revision) | Catholic canon |
+| `WEBC` | World English Bible, Catholic Edition | Catholic canon |
+| `VULG` | Clementine Vulgate (Latin) | Catholic canon |
+| **Protestant** | | |
+| `KJV` | King James Version (1769), with the Apocrypha | |
+| `BSB` | Berean Standard Bible | |
+| `WEB` | World English Bible | |
+| `ASV` | American Standard Version (1901) | |
+| `LSV` | Literal Standard Version (CC BY-SA 4.0) | |
+| `YLT` | Young's Literal Translation (1898) | |
+| `DBY` | Darby Translation (1890) | |
+| `WBS` | Noah Webster's Bible (1833) | |
+| `RV` | Revised Version (1895), with the Apocrypha | |
+| `GNV` | Geneva Bible (1599) | |
+| `TNT` | Tyndale New Testament (1534) | New Testament |
+| **Jewish** | | |
+| `JPS` | JPS Tanakh (1917) | Hebrew Bible |
+| **Orthodox / Septuagint** | | |
+| `LXXE` | Septuagint in English (Brenton, 1851) | Old Testament |
+| `LXX2012` | Septuagint in English, updated Brenton (2012) | Old Testament, with 1 Esdras, the Prayer of Manasseh, 3–4 Maccabees |
+| `LXX` | Septuagint in Greek, as printed in Brenton's edition | Old Testament |
+| **Original languages** | | |
+| `WLC` | Hebrew Bible (Westminster Leningrad Codex) | Hebrew Bible |
+| `SBLGNT` | SBL Greek New Testament (2010, CC BY 4.0) | New Testament |
+| `BYZ` | Byzantine Text (Robinson-Pierpont 2018) | New Testament |
+| `TR` | Textus Receptus (Scrivener) | New Testament |
+| `NA1904` | Nestle 1904 | New Testament |
+| `WH` | Westcott-Hort (1881), without accents | New Testament |
+| `TISCH` | Tischendorf, 8th edition | New Testament |
 
-You can also type other codes, such as `(RSV2CE)`; they work like ESV-CE.
+Other names work too: `(Vulgate)`, `(Septuagint)`, `(Brenton)`, `(AV)`, `(Douay)`… Some names depend on the testament:
+- `(Greek)` means the Septuagint in the Old Testament and the SBLGNT in the New.
+- `(Hebrew)` means the WLC.
+- `(Latin)` means the Vulgate.
 
-Other names work for these codes too, for example `(Vulgate)`, `(Septuagint)` or `(Brenton)`.
+Greek and Hebrew quotes are marked `> [!quote|grc]` and `> [!quote|he]`. They're shown in a Greek or Hebrew font, and Hebrew reads right to left. For the Hebrew, the setting **Hebrew marks** keeps the vowel points and cantillation marks, only the vowels, or only the consonants.
 
-### About the Vulgate and Septuagint texts
+### Translations you paste yourself
 
-- **Vulgate:** the Clementine Vulgate (1592), the Church's official Latin Bible until the Nova Vulgata. The text is the Clementine Vulgate Project's edition, via getbible.net. The **Nova Vulgata** (1979) isn't included: the Vatican publishes it online, but there's no permission to reuse its text.
-- **Septuagint (Greek):** the Greek text printed in Sir Lancelot Brenton's 1851 edition, which follows Codex Vaticanus, via eBible.org. You may have wanted **Swete's** edition (1887–1894): it's in the public domain, but no digital copy of it is clearly free to reuse. **Rahlfs's** edition (1935) is still under copyright.
-- **Septuagint (English):** Brenton's 1851 translation, via eBible.org.
+| Code | Translation | Link |
+| --- | --- | --- |
+| `NABRE` | New American Bible, Revised Edition | USCCB |
+| `NRSV-CE` | New Revised Standard Version, Catholic Edition | Bible Gateway |
+| `ESV-CE` | English Standard Version, Catholic Edition | |
+| `RSV2CE` | Revised Standard Version, Second Catholic Edition | |
+| `NJB` | New Jerusalem Bible | |
+| `ESV`, `NIV`, `NASB`, `NKJV`, `CSB`, `NRSV`, `NLT` | | Bible Gateway |
 
-Both Septuagint texts include Tobit, Judith, Wisdom, Sirach, Baruch, 1–2 Maccabees and the Greek parts of Esther and Daniel. In Brenton's edition the Letter of Jeremiah is Baruch 6, Susanna is Daniel 13, and Bel and the Dragon is Daniel 14, as in Catholic Bibles. Books outside the Catholic canon (1 Esdras, 3–4 Maccabees, the Prayer of Manasseh) are left out, but Psalm 151 is included. Sirach's prologue isn't included: `Sir 1:1` is the book's first verse.
+These are under copyright, and no service lets an app like this one fetch them. Some API services carry a few of them, but they require a license for each app, and their terms forbid keeping verses. So there's no API key to enter. Any other code you type, such as `(NAB1970)`, works the same way.
 
-A few verses of the Hebrew text have no Greek counterpart; a range simply skips them, and quoting one of them on its own gives a message.
-
-### Why NABRE, NRSV-CE and ESV-CE aren't automatic
-
-The NABRE, NRSV-CE and ESV-CE are under copyright, and no service lets an app like this one fetch them:
-
-- **NABRE:** the USCCB (which owns it) says it no longer grants digital permissions for the NABRE, ahead of the new Catholic American Bible due in 2027. No API offers it.
-- **NRSV-CE:** apps and websites need a license from the publisher (the National Council of Churches, through Friendship Press). No API offers it.
-- **ESV-CE:** not offered by any API. API.Bible doesn't carry the ESV, and Crossway's own ESV API has only the standard ESV, without the deuterocanonical books.
-
-So you don't need an API key: there's no key that would unlock these translations.
-
-### Pasting a verse once, then it's instant
-
-When you quote `` `John 3:16 (NABRE)` ``, the plugin makes an empty quote with the cursor inside it. The title links to John 3 on the USCCB website:
+When you quote `` `John 3:16 (NABRE)` ``, the plugin makes an empty quote with the cursor inside it. The title links to the chapter, where you can copy the verse:
 
 ```
 > [!quote] [John 3:16 (NABRE)](https://bible.usccb.org/bible/john/3)
 > (paste the verse here)
 ```
 
-Copy the verse from the linked page (or from your printed Bible) and paste it in. The plugin **remembers** what you pasted, so the next time you quote `John 3:16 (NABRE)` it's filled in instantly. Quotes you typed in this format yourself are remembered too.
+Paste the verse in. The plugin **remembers** what you pasted, so the next time you quote `John 3:16 (NABRE)` it's filled in instantly. Quotes you typed in this format yourself are remembered too.
 
-The memory is kept only on your computer, in this plugin's `data.json` file, and is never sent anywhere. You can turn it off, or forget everything, in settings. A remembered quote is matched by its exact reference: `John 3:16-17` is remembered separately from `John 3:16`.
+The memory is kept only on your computer, in this plugin's `data.json`, and is never sent anywhere. You can turn it off, or forget everything, in settings. When you quote these translations in a paper, follow the publisher's citation rules.
 
-When you quote from these translations in a paper, follow the publisher's citation rules. For example, the USCCB asks for an acknowledgment of the NABRE's copyright in works that use it.
+## Verse numbering
 
-## Different numbering
+Bibles number some passages differently. Choose in settings how *you* write references (**Verse numbers you type**), and each Bible finds the right verse:
 
-You always type references the way a modern Catholic Bible numbers them. When the Bible you quote numbers that passage differently, the plugin finds the right place and says so in the quote's title.
+| Setting | Psalm of the Good Shepherd | “Have mercy on me, O God” | Malachi | Joel |
+| --- | --- | --- | --- | --- |
+| English (KJV, NRSV, ESV, NIV) | Psalm 23 | Psalm 51:1 | 4 chapters | 3 chapters |
+| Hebrew / NABRE (psalm titles are verses) | Psalm 23 | Psalm 51:3 | 3 chapters | 4 chapters |
+| Douay-Rheims / Vulgate / Septuagint | Psalm 22 | Psalm 50:3 | 4 chapters | 3 chapters |
 
-**Psalms.** The Douay-Rheims, Vulgate and Septuagint follow the Greek numbering of the Psalms, which is one lower than modern Bibles for most of them. Their Psalm 22 (“The Lord ruleth me”) is Psalm 23 in the NABRE, NRSV-CE and ESV-CE. So `` `Psalm 23:1 (LXX)` `` gives the Septuagint's Psalm 22:1, titled *Psalm 23:1 (LXX Ps 22:1)*. If you'd rather type the Douay/Vulgate/Septuagint numbers yourself, change **Psalm numbers** in settings.
+When the Bible you quote numbers the passage differently, its own numbers are added to the title. For example:
+- `` `Psalm 23:1 (DRA)` `` is titled *Psalm 23:1 (DRA Ps 22:1)*.
+- `` `Jer 31:31 (LXXE)` `` is titled *Jeremiah 31:31 (LXXE Jer 38:31)*, because the Septuagint orders Jeremiah's chapters differently.
 
-Like the NABRE, these Bibles count a psalm's title as verse 1, so verse numbers can be one higher than in the NRSV-CE or ESV-CE.
+The same works for Daniel's Greek parts, the Romans doxology (Romans 16:25–27, which the Byzantine Text places after 14:23), 3 John 14/15, Revelation 12:18/13:1 and others.
 
-**Jeremiah (Septuagint only).** From chapter 25 on, the Septuagint puts Jeremiah's chapters in a different order, so `` `Jer 31:31 (LXXE)` `` gives *Jeremiah 31:31 (LXXE Jer 38:31)*. The Greek Jeremiah is also about an eighth shorter, so a few verses have no Greek counterpart.
+The verse maps were made by aligning every Bible to the King James Version verse by verse. For the Hebrew and English numbering they use the Open Scriptures Hebrew Bible's verse map.
 
-**Esther and Daniel.** In the Douay-Rheims and Vulgate, the Greek parts of Esther are Esther 10:4–16:24. In the Septuagint they're placed within the story and numbered with it, so Esther verse numbers follow the Greek. Daniel's Greek parts are numbered the same way in all of them (Daniel 3:24–90, 13 and 14).
+A few passages have no counterpart:
+- The Douay-Rheims's Tobit and Judith are translated from the Latin, which is a different text from the Greek.
+- The Greek Jeremiah is about an eighth shorter.
 
-**Other small differences.** The Douay-Rheims and Vulgate give Malachi 4 chapters and Joel 3, where the NABRE and the Septuagint have 3 and 4. Chapters like these are quoted as numbered in the Bible you chose.
+Quoting such a verse on its own gives the Bible's own verse of that number, or a message.
+
+## Side by side
+
+Name several Bibles, separated by commas (or `+`, `|`, `/`):
+
+```
+`John 1:1-3 (SBLGNT, KJV)`
+```
+
+This gives one callout with a box for each Bible. Set **Side-by-side layout** to *Table* to line up the verses in rows instead. In the middle of a sentence you get “…” / “…” (John 1:1, SBLGNT / KJV).
+
+## Comparing Greek editions
+
+```
+`John 1:18 (compare)`
+```
+
+This compares the Greek New Testaments you choose in settings. By default it uses all six, and the first is the base text. Words that differ are highlighted, and each difference is listed with the editions that read it:
+
+> [!quote|grc] John 1:18 (SBLGNT vs BYZ, TR, NA1904, WH, TISCH)
+> ¹⁸θεὸν οὐδεὶς ἑώρακεν πώποτε· ==⸆== μονογενὴς ==θεὸς== ὁ ὢν εἰς τὸν κόλπον τοῦ πατρὸς ἐκεῖνος ἐξηγήσατο.
+>
+> **18** om.] SBLGNT NA1904 WH ‖ ὁ BYZ TR TISCH
+> **18** θεὸς] SBLGNT NA1904 WH ‖ υἱός BYZ TR TISCH
+
+Ways to choose editions and adjust the output:
+- `(compare: BYZ, TR)` compares only those editions.
+- `(SBLGNT vs TR vs WH)` does the same, with the first as the base.
+- Differences only in spelling (accents, movable ν, ει/ι) are left out unless you turn on **Show spelling differences**.
+- The **Comparison layout** *Each edition on its own line* prints the editions one under another instead.
+- Verses an edition leaves out (Acts 8:37, for example) are marked “om. verse”.
+
+## Word study
+
+```
+`John 1:1 (interlinear)`
+`Gen 1:1 (interlinear)`
+```
+
+This quotes the Greek or the Hebrew word by word: each word with its transliteration, Strong's number, parsing and English gloss. The Greek is the Nestle 1904 by default, or the Byzantine Text.
+- Hover over a parsing code to read it in words (“verb imperfect active indicative 3rd person singular”).
+- `(BYZ interlinear)` or `(WLC words)` picks the text.
+- The layout can also be a table or a list.
+
+The command **Look up a Strong's number** inserts the lexicon entry for a number such as `G3056` or `H430` (select it first, or type it), with links to STEPBible and Blue Letter Bible.
+
+The word data and the lexicon are separate downloads (1–2.5 MB each). Each is downloaded the first time you use it.
+
+## Commands
+
+- **Insert Bible quote**
+- **Refresh the Bible quote at the cursor**: quote it again, with your current settings
+- **Quote the Bible quote at the cursor from another Bible**: for example change a KJV quote to the ESV, or to `SBLGNT, KJV`
+- **Copy the Bible quote at the cursor without verse numbers**
+- **Look up a Strong's number**
+- **Choose your default Bible**
 
 ## Settings
 
-- **Default translation**
-- **Quote style:** callout, or blockquote with “— John 3:16 (DRA)” underneath
-- **Callout type:** `quote` by default; you can use any callout type, such as `cite`
-- **Fold callouts:** always open, or foldable
-- **Verse numbers:** small raised numbers, bold numbers, or none. A single verse has no number unless you turn on **Number a single verse**. Quotations in the middle of a sentence never show verse numbers; a gap between verses is shown as “…”.
-- **Each verse on its own line**
-- **Psalm numbers:** modern, or as printed in the Douay-Rheims, Vulgate and Septuagint
-- **Link to the official text** and **Remember pasted verses**, for NABRE, NRSV-CE and ESV-CE
+- **Default Bible** and **Verse numbers you type**
+- **Quote style:** callout; blockquote with “— John 3:16 (KJV)” underneath; just the text; or a quotation with a footnote
+- **Callout type** (`quote` by default; any type, such as `cite`) and **Fold callouts**
+- **Verse numbers:** small raised numbers (¹²³, or HTML `<sup>`), bold, or none. Also **Number a single verse** and **Each verse on its own line**.
+- **Note different numbering** in the title
+- **Link the reference to:** nothing, Bible Gateway, STEPBible, Bible Hub, Blue Letter Bible, the USCCB, or a note for the chapter (`[[John 3|John 3:16]]`, for backlinks)
+- **Hebrew marks**, and what **1 and 2 Esdras** mean
+- Side-by-side, comparison and interlinear layouts
+- **Bibles**: download, update or remove each Bible and the word data
+- **Link to the text** and **Remember pasted verses**, for the translations you paste yourself
 
 ## Install
 
-**By hand:** download `main.js`, `manifest.json`, `styles.css` and the Bible files `dra.json`, `vulg.json`, `lxx.json` and `lxxe.json` from the latest [release](../../releases/latest). Put them in `.obsidian/plugins/bible-reference/` in your vault, then turn on **Bible Reference** under Settings → Community plugins.
+Install **Bible Reference** from Settings → Community plugins. To install by hand, download `main.js`, `manifest.json` and `styles.css` from the latest [release](../../releases/latest) into `.obsidian/plugins/bible-reference/` in your vault, then turn the plugin on.
 
-**Without the Bible files:** Obsidian's community plugin list installs only the first three files. The first time you quote from a Bible whose file is missing, the plugin downloads that one file (4–7 MB) from this plugin's release on GitHub and saves it in its folder. After that it works offline.
+**Network use:** the plugin connects to the internet only to download a Bible or the word data you ask for, from this plugin's GitHub releases. Each file is checked against a SHA-256 hash and kept in the plugin's `bibles` folder. Nothing about you or your notes is ever sent.
 
-Each Bible is loaded the first time you use it, and your default one is loaded in the background after Obsidian starts, so the plugin doesn't slow Obsidian down.
+**Upgrading from 0.1:** your settings, default Bible and remembered verses are kept, and your Bible files keep working. In settings they show as *old format*. **Update** replaces them with the new files, which have the verse maps.
 
 ## Where the texts come from
 
-All four are in the public domain.
-
-- **Douay-Rheims:** the Challoner revision (1749–1752), from getbible.net (“douayrheims”, version 2.0, from sacredbible.org). Three verses missing there (1 Kings 17:19, Proverbs 30:29, Baruch 6:37) were filled in from the 1899 American edition.
-- **Clementine Vulgate:** getbible.net (“vulgate”, version 2.0.1, the Clementine Vulgate Project's text).
-- **Septuagint, Greek and English:** eBible.org (“grcbrent” and “eng-Brenton”). Brenton's short additions lettered after a verse (for example the Greek additions to Esther, numbered 1:1a, 1:1b…) are kept as part of that verse.
-
-`tools/build_data.py` rebuilds the four Bible files from these downloads.
+All the Bibles are in the public domain, except the SBLGNT (CC BY 4.0) and the LSV (CC BY-SA 4.0). The word data and lexicon are CC BY 4.0 or CC0. Sources and the attributions the licenses require are in [THIRD_PARTY.md](THIRD_PARTY.md). `tools/build_data.py` rebuilds every file from those sources.
 
 ## License
 
-MIT
+The plugin is MIT licensed. The texts keep their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).
