@@ -1,4 +1,4 @@
-/* Bible Reference */
+/* Bible Quoter */
 .bible-ref-modal-input {
   width: 100%;
 }
@@ -9,24 +9,25 @@
 }
 
 /* Quotes in Greek, Hebrew and Latin: > [!quote|grc], > [!quote|he], > [!quote|la].
-   !important so a theme that styles quote callouts (often in an italic font without
-   full Greek or Hebrew) cannot break the letters. */
-.callout[data-callout-metadata~="grc"] .callout-content {
+   :not(#bible-quoter) matches every callout but counts like an id, so these rules win
+   over a theme that styles quote callouts (often in an italic font without full Greek
+   or Hebrew) and would otherwise break the letters. */
+.callout[data-callout-metadata~="grc"]:not(#bible-quoter) .callout-content {
   font-family: "SBL BibLit", "SBL Greek", "Gentium Plus", "Gentium Book Plus", "Cardo", "Noto Serif",
-    "Palatino Linotype", "Times New Roman", serif !important;
-  font-style: normal !important;
+    "Palatino Linotype", "Times New Roman", serif;
+  font-style: normal;
 }
-.callout[data-callout-metadata~="he"] .callout-content {
+.callout[data-callout-metadata~="he"]:not(#bible-quoter) .callout-content {
   font-family: "SBL BibLit", "SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "Noto Serif Hebrew", "Cardo",
-    "Times New Roman", serif !important;
+    "Times New Roman", serif;
   font-size: 1.2em;
-  font-style: normal !important;
-  direction: rtl !important;
-  text-align: right !important;
+  font-style: normal;
+  direction: rtl;
+  text-align: right;
   unicode-bidi: isolate;
 }
-.callout[data-callout-metadata~="la"] .callout-content {
-  font-style: normal !important;
+.callout[data-callout-metadata~="la"]:not(#bible-quoter) .callout-content {
+  font-style: normal;
 }
 
 /* Word by word: <span class="bible-ref-il"> with one block per word */
