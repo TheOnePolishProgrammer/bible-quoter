@@ -1,9 +1,9 @@
 {
-  "id": "bible-reference",
-  "name": "Bible Reference",
-  "version": "0.2.0",
+  "id": "bible-quoter",
+  "name": "Bible Quoter",
+  "version": "0.2.1",
   "minAppVersion": "1.4.0",
-  "description": "Type a Bible reference as inline code and press Enter to quote it. 25 free Bibles (Catholic, Protestant, Jewish, Orthodox, Hebrew, Greek, Latin) downloaded on first use, with verse numbering handled for you, side-by-side quotes, Greek edition comparison and interlinear with Strong's numbers.",
+  "description": "Type a Bible reference as inline code and press Enter to quote it. 25 free Bibles downloaded on first use (Catholic, Protestant, Jewish, Orthodox, Hebrew, Greek, Latin), side-by-side quotes, Greek edition comparison and interlinear.",
   "author": "TheOnePolishProgrammer",
   "authorUrl": "https://github.com/TheOnePolishProgrammer",
   "isDesktopOnly": false

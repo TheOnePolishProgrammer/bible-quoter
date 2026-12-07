@@ -1,4 +1,4 @@
-# Texts and data used by Bible Reference
+# Texts and data used by Bible Quoter
 
 The plugin's own code is MIT licensed (see LICENSE). The Bible texts, word data and lexicon it downloads are separate works with their own licenses, listed here. Every file is built by `tools/build_data.py` from the sources below and published on this repository's `bibles-1` release.
 

@@ -1,5 +1,5 @@
 """
-Builds the Bible files that the Bible Reference plugin downloads. Standard library only (Python 3.9+).
+Builds the Bible files that the Bible Quoter plugin downloads. Standard library only (Python 3.9+).
 
   python build_data.py fetch   --cache CACHE            download every source into CACHE
   python build_data.py build   --cache CACHE --out OUT [CODE ...]
@@ -387,7 +387,7 @@ def catalog(out, main_js):
 def verify_release(out, tag):
     import urllib.request
     stats = json.load(open(f"{out}/stats.json", encoding="utf-8"))
-    base = f"https://github.com/TheOnePolishProgrammer/bible-reference/releases/download/{tag}"
+    base = f"https://github.com/TheOnePolishProgrammer/bible-quoter/releases/download/{tag}"
     bad = 0
     for code, st in sorted(stats.items()):
         for name, key in ((st["file"] + ".gz", "sha"), (st["file"], "shaRaw")):

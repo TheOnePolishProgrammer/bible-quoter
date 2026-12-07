@@ -1,4 +1,4 @@
-# Bible Reference
+# Bible Quoter
 
 Type a Bible reference in a note, press **Enter**, and the verse is quoted for you.
 
@@ -21,7 +21,7 @@ becomes
 > [!quote] John 3:16 (WEB)
 > For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.
 
-To pick a Bible, put its code in brackets: `` `John 3:16 (KJV)` ``. Without brackets, your default Bible is used. The first time you start the plugin it asks which one that is; you can change it in Settings → Bible Reference.
+To pick a Bible, put its code in brackets: `` `John 3:16 (KJV)` ``. Without brackets, your default Bible is used. The first time you start the plugin it asks which one that is; you can change it in Settings → Bible Quoter.
 
 - **On a line of its own**, the reference becomes a callout. In settings you can choose a blockquote, just the text, or a quotation with a footnote instead. This works inside lists and quotes too: `` 1. `John 3:16` `` keeps the list item.
 - **In the middle of a sentence**, it becomes an inline quotation, for example: As Jesus said, “Blessed are the poor in spirit: for theirs is the kingdom of heaven.” (Matthew 5:3, KJV)
@@ -66,7 +66,7 @@ You can also run **Insert Bible quote** from the command palette (or give it a h
 
 ## Bibles
 
-The plugin quotes the Bibles below itself. Each file is downloaded from this plugin's GitHub page the first time you use it, or from **Settings → Bible Reference → Bibles**, where you can also remove them. A whole Bible is about 1–1.5 MB; a New Testament is about 0.4 MB.
+The plugin quotes the Bibles below itself. Each file is downloaded from this plugin's GitHub page the first time you use it, or from **Settings → Bible Quoter → Bibles**, where you can also remove them. A whole Bible is about 1–1.5 MB; a New Testament is about 0.4 MB.
 
 | Code | Bible | Contents |
 | --- | --- | --- |
@@ -227,7 +227,7 @@ The word data and the lexicon are separate downloads (1–2.5 MB each). Each is 
 
 ## Install
 
-Install **Bible Reference** from Settings → Community plugins. To install by hand, download `main.js`, `manifest.json` and `styles.css` from the latest [release](../../releases/latest) into `.obsidian/plugins/bible-reference/` in your vault, then turn the plugin on.
+Install **Bible Quoter** from Settings → Community plugins. To install by hand, download `main.js`, `manifest.json` and `styles.css` from the latest [release](../../releases/latest) into `.obsidian/plugins/bible-quoter/` in your vault, then turn the plugin on.
 
 **Network use:** the plugin connects to the internet only to download a Bible or the word data you ask for, from this plugin's GitHub releases. Each file is checked against a SHA-256 hash and kept in the plugin's `bibles` folder. Nothing about you or your notes is ever sent.
 

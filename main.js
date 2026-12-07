@@ -1,6 +1,6 @@
 "use strict";
 /*
- * Bible Reference — quote Bible verses in Obsidian by typing a reference.
+ * Bible Quoter — quote Bible verses in Obsidian by typing a reference.
  * Hand-written plain JavaScript (no build step). Sections:
  *   1. Books and their abbreviations
  *   2. Bibles: the catalog, translations you paste yourself, links
@@ -16,7 +16,7 @@ const obsidian = require("obsidian");
 const { Plugin, Modal, Notice, PluginSettingTab, Setting, MarkdownView, requestUrl, debounce } = obsidian;
 const { keymap } = require("@codemirror/view");
 const { Prec } = require("@codemirror/state");
-const RELEASE_URL = "https://github.com/TheOnePolishProgrammer/bible-reference/releases/download";
+const RELEASE_URL = "https://github.com/TheOnePolishProgrammer/bible-quoter/releases/download";
 
 /* ================================================================== */
 /* 1. Books                                                            */
@@ -1500,7 +1500,7 @@ class WelcomeModal extends Modal {
   onOpen() {
     const s = this.plugin.settings;
     const { contentEl } = this;
-    this.titleEl.setText("Bible Reference: choose your Bible");
+    this.titleEl.setText("Bible Quoter: choose your Bible");
     contentEl.addClass("bible-ref-welcome");
     contentEl.createEl("p", { text: "Which Bible do you quote most? It's used when you don't name one, as in `John 3:16`. You can quote any of the others by adding its code, as in `John 3:16 (KJV)`, and change this later in settings." });
     let choice = this.plugin.settings.defaultTranslation;
@@ -1783,7 +1783,7 @@ class BibleReferencePlugin extends Plugin {
       name: "Insert Bible quote",
       editorCallback: (editor) => {
         const cm = editor.cm;
-        if (!cm) { new Notice("Bible Reference needs the live editor."); return; }
+        if (!cm) { new Notice("Bible Quoter needs the live editor."); return; }
         const sel = editor.getSelection();
         const req = sel && parseRequest(sel.replace(/^`|`$/g, ""), this.settings);
         const go = (r) => {
@@ -1892,8 +1892,8 @@ class BibleReferencePlugin extends Plugin {
       result = await this.render(req, alone ? this.settings.style : "inline");
     } catch (e) {
       if (e instanceof RefError) { new Notice(e.message); return; }
-      console.error("Bible Reference:", e);
-      new Notice("Bible Reference: " + (e && e.message ? e.message : "something went wrong."));
+      console.error("Bible Quoter:", e);
+      new Notice("Bible Quoter: " + (e && e.message ? e.message : "something went wrong."));
       return;
     }
     // The text may have changed while the Bible was loading.
@@ -1928,7 +1928,7 @@ class BibleReferencePlugin extends Plugin {
       result = await this.render(req, this.settings.style === "minimal" || this.settings.style === "footnote" ? "callout" : this.settings.style);
     } catch (e) {
       if (e instanceof RefError) { new Notice(e.message); return; }
-      new Notice("Bible Reference: " + (e && e.message ? e.message : "something went wrong."));
+      new Notice("Bible Quoter: " + (e && e.message ? e.message : "something went wrong."));
       return;
     }
     const indent = (lines[block.from].match(/^\s*/) || [""])[0];
@@ -2041,7 +2041,7 @@ class BibleReferencePlugin extends Plugin {
     try {
       lexicon = (await this.loadData2("LEXICON")).entries;
     } catch (e) {
-      console.warn("Bible Reference: lexicon unavailable", e);
+      console.warn("Bible Quoter: lexicon unavailable", e);
     }
     const verses = lookupVerses(req.ref, data, this.lookupOptions(tr));
     const wv = verses.map((x) => ({ c: x.c, v: x.v, words: ((words.books[x.book] || [])[x.c - 1] || [])[x.v - 1] || [] }));
@@ -2103,7 +2103,7 @@ class BibleReferencePlugin extends Plugin {
         data = JSON.parse(await adapter.read(`${this.manifest.dir}/${tr.legacy}`));
       }
       if (!data) data = await this.download(code, false);
-      if (!data || !(data.books || data.entries)) throw new Error(`${code} isn't a Bible Reference data file.`);
+      if (!data || !(data.books || data.entries)) throw new Error(`${code} isn't a Bible Quoter data file.`);
       this.texts[code] = data;
       return data;
     })();
@@ -2119,7 +2119,7 @@ class BibleReferencePlugin extends Plugin {
     const tr = TRANSLATIONS[code];
     const label = tr ? tr.code : code;
     const adapter = this.app.vault.adapter;
-    const note = new Notice(`Bible Reference: downloading ${label} (${formatSize(canGunzip() ? df.gz : df.raw)}, once)…`, 0);
+    const note = new Notice(`Bible Quoter: downloading ${label} (${formatSize(canGunzip() ? df.gz : df.raw)}, once)…`, 0);
     try {
       let text;
       let keep;
@@ -2169,8 +2169,8 @@ class BibleReferencePlugin extends Plugin {
   }
 
   reportLoadError(tr, e) {
-    console.error("Bible Reference:", e);
-    new Notice(`Bible Reference: ${e && e.message ? e.message : `couldn't load ${tr.code}.`}`);
+    console.error("Bible Quoter:", e);
+    new Notice(`Bible Quoter: ${e && e.message ? e.message : `couldn't load ${tr.code}.`}`);
   }
 
   rememberFromActiveNote() {
