@@ -1,4 +1,4 @@
-# Bible Reference
+# Better Bible Reference
 
 Type a Bible reference in a note, press **Enter**, and the verse is quoted for you.
 
